@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Llumia - Palette Signal & Trust</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Light Mode - Dashboard sur fond blanc */
+            --text: #0F172A;
+            --background: #FFFFFF;
+            --surface: #F8FAFC;
+            --border: #E2E8F0;
+            --muted: #64748B;
+            
+            /* PRIMARY - Bleu profond "Trust" */
+            --primary: #1E40AF;
+            --primary-hover: #1E3A8A;
+            --primary-light: #DBEAFE;
+            
+            /* SECONDARY - Vert "Growth" */
+            --secondary: #059669;
+            --secondary-hover: #047857;
+            --secondary-light: #D1FAE5;
+            
+            /* ACCENT - Ambre "Alert" */
+            --accent: #D97706;
+            --accent-hover: #B45309;
+            --accent-light: #FEF3C7;
+            
+            /* Status Colors */
+            --success: #059669;
+            --warning: #D97706;
+            --danger: #DC2626;
+            --info: #1E40AF;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        /* Dark Mode - Slides/présentation */
+        [data-theme="dark"] {
+            --text: #F8FAFC;
+            --background: #0F172A;
+            --surface: #1E293B;
+            --border: #334155;
+            --muted: #94A3B8;
+            
+            /* Couleurs ajustées pour dark mais restent reconnaissables */
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-light: #1E3A8A;
+            
+            --secondary: #10B981;
+            --secondary-hover: #34D399;
+            --secondary-light: #065F46;
+            
+            --accent: #F59E0B;
+            --accent-hover: #FBBF24;
+            --accent-light: #78350F;
+            
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --info: #3B82F6;
+            
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+            --shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 4px 8px 0 rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 10px 20px 0 rgba(0, 0, 0, 0.6);
+        }
+        
+        body {
+            font-family: var(--font-family);
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--surface);
+            padding: 1.25rem 2rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            position: relative;
+            width: 56px;
+            height: 28px;
+            background: var(--border);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 3px;
+            width: 22px;
+            height: 22px;
+            background: var(--primary);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        [data-theme="dark"] .theme-toggle::before {
+            transform: translateX(28px);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        /* Info Banner */
+        .info-banner {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-light) 100%);
+            padding: 1.25rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .info-content {
+            flex: 1;
+        }
+        
+        .info-title {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+        
+        .info-text {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+        
+        /* Color Palette Display */
+        .palette-section {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+        
+        .color-card {
+            text-align: center;
+        }
+        
+        .color-swatch {
+            width: 100%;
+            height: 100px;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+        
+        .color-swatch:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .color-name {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+            font-size: 0.875rem;
+        }
+        
+        .color-hex {
+            font-family: monospace;
+            color: var(--muted);
+            font-size: 0.8125rem;
+        }
+        
+        .color-usage {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+        
+        /* Dashboard Preview */
+        .dashboard-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .metric-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+        
+        .metric-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .metric-label {
+            font-size: 0.8125rem;
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .metric-change {
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .metric-change.positive {
+            color: var(--secondary);
+        }
+        
+        .metric-change.negative {
+            color: var(--danger);
+        }
+        
+        /* Score Card */
+        .score-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .score-label {
+            font-size: 0.8125rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+        
+        .score-value {
+            font-size: 4rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.03em;
+        }
+        
+        .score-grade {
+            font-size: 1.25rem;
+            font-weight: 700;
+            padding: 0.5rem 1.25rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-family: var(--font-family);
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--surface);
+            border-color: var(--primary);
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background: var(--secondary-light);
+            color: var(--secondary);
+        }
+        
+        .badge-warning {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+        
+        .badge-danger {
+            background: #FEE2E2;
+            color: var(--danger);
+        }
+        
+        .badge-info {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        
+        /* Table */
+        .table-container {
+            background: var(--surface);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: var(--background);
+            padding: 0.875rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background: var(--background);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+        
+        .section-subtitle {
+            font-size: 0.9375rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Use Case Examples */
+        .use-case {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+        
+        .use-case-title {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .use-case-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+        
+        .use-case-desc {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">Llumia</div>
+            <div class="header-actions">
+                <div class="theme-toggle" onclick="toggleTheme()"></div>
+                <div class="user-info">
+                    <div style="color: var(--muted); font-weight: 500; font-size: 0.875rem;">Antoine</div>
+                    <div class="user-avatar">A</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Info Banner -->
+        <div class="info-banner">
+            <div class="info-icon">☀️</div>
+            <div class="info-content">
+                <div class="info-title">Testez les deux modes</div>
+                <div class="info-text">Toggle en haut à droite - Dashboard blanc (light) vs Slides pro (dark)</div>
+            </div>
+        </div>
+        
+        <!-- Palette de Couleurs -->
+        <div class="palette-section">
+            <h2 class="section-title">Palette "Signal & Trust"</h2>
+            <p class="section-subtitle">Conçue pour dashboard blanc ET slides dark - Professionnelle, versatile, mémorable</p>
+            
+            <div class="palette-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--primary);"></div>
+                    <div class="color-name">Primary - Trust</div>
+                    <div class="color-hex" id="primary-hex">#1E40AF</div>
+                    <div class="color-usage">Confiance, données</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--secondary);"></div>
+                    <div class="color-name">Secondary - Growth</div>
+                    <div class="color-hex" id="secondary-hex">#059669</div>
+                    <div class="color-usage">Succès, croissance</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--accent);"></div>
+                    <div class="color-name">Accent - Alert</div>
+                    <div class="color-hex" id="accent-hex">#D97706</div>
+                    <div class="color-usage">Action, opportunité</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--text);"></div>
+                    <div class="color-name">Text</div>
+                    <div class="color-hex" id="text-hex">#0F172A</div>
+                    <div class="color-usage">Texte principal</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--background); border: 2px solid var(--border);"></div>
+                    <div class="color-name">Background</div>
+                    <div class="color-hex" id="bg-hex">#FFFFFF</div>
+                    <div class="color-usage">Fond principal</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Preview -->
+        <div class="dashboard-preview">
+            <div class="score-card">
+                <div class="score-label">Score Llumia Global</div>
+                <div class="score-value">78</div>
+                <div class="score-grade">Grade B</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Share of Voice</div>
+                <div class="metric-value" style="color: var(--primary);">67%</div>
+                <div class="metric-change positive">↑ +12% vs mois dernier</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Primary Mention</div>
+                <div class="metric-value" style="color: var(--secondary);">34%</div>
+                <div class="metric-change positive">↑ +5% vs mois dernier</div>
+            </div>
+        </div>
+        
+        <!-- Buttons & Badges -->
+        <div class="palette-section">
+            <h2 class="section-title">Composants UI</h2>
+            <p class="section-subtitle">Boutons et badges - Fonctionnent sur blanc et dark</p>
+            
+            <div class="button-group">
+                <button class="btn btn-primary">Lancer un Audit</button>
+                <button class="btn btn-secondary">Voir les Détails</button>
+                <button class="btn btn-accent">Action Importante</button>
+            </div>
+            
+            <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <span class="badge badge-success">Grade A - Leader</span>
+                <span class="badge badge-info">Healthy</span>
+                <span class="badge badge-warning">Grade C - Unstable</span>
+                <span class="badge badge-danger">Grade F - High Risk</span>
+            </div>
+        </div>
+        
+        <!-- Table -->
+        <div class="palette-section">
+            <h2 class="section-title">Benchmark Concurrentiel</h2>
+            <p class="section-subtitle">Tableau de données - Lisible et professionnel</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Marque</th>
+                            <th>Score</th>
+                            <th>Share of Voice</th>
+                            <th>Primary Mention</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong style="color: var(--primary);">Votre Marque</strong></td>
+                            <td><strong>78</strong></td>
+                            <td>67%</td>
+                            <td>34%</td>
+                            <td><span class="badge badge-info">B</span></td>
+                        </tr>
+                        <tr>
+                            <td>Concurrent A</td>
+                            <td>85</td>
+                            <td>72%</td>
+                            <td>45%</td>
+                            <td><span class="badge badge-success">A</span></td>
+                        </tr>
+                        <tr>
+                            <td>Concurrent B</td>
+                            <td>62</td>
+                            <td>45%</td>
+                            <td>18%</td>
+                            <td><span class="badge badge-warning">C</span></td>
+                        </tr>
+                        <tr>
+                            <td>Concurrent C</td>
+                            <td>41</td>
+                            <td>23%</td>
+                            <td>8%</td>
+                            <td><span class="badge badge-danger">D</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Use Cases -->
+        <div class="palette-section">
+            <h2 class="section-title">Utilisation des couleurs</h2>
+            <p class="section-subtitle">Guide d'usage pour cohérence visuelle</p>
+            
+            <div class="use-case">
+                <div class="use-case-title">
+                    <div class="use-case-icon" style="background: var(--primary); color: white;">●</div>
+                    Bleu "Trust" - Primary
+                </div>
+                <div class="use-case-desc">CTAs principaux, liens, éléments de navigation, scores positifs, branding</div>
+            </div>
+            
+            <div class="use-case">
+                <div class="use-case-title">
+                    <div class="use-case-icon" style="background: var(--secondary); color: white;">●</div>
+                    Vert "Growth" - Secondary
+                </div>
+                <div class="use-case-desc">Indicateurs de succès, croissance positive, grades A-B, confirmations</div>
+            </div>
+            
+            <div class="use-case">
+                <div class="use-case-title">
+                    <div class="use-case-icon" style="background: var(--accent); color: white;">●</div>
+                    Ambre "Alert" - Accent
+                </div>
+                <div class="use-case-desc">Opportunités à saisir, warnings, badges "nouveau", highlights importants</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            updateHexCodes(newTheme);
+        }
+        
+        function updateHexCodes(theme) {
+            if (theme === 'dark') {
+                document.getElementById('primary-hex').textContent = '#3B82F6';
+                document.getElementById('secondary-hex').textContent = '#10B981';
+                document.getElementById('accent-hex').textContent = '#F59E0B';
+                document.getElementById('text-hex').textContent = '#F8FAFC';
+                document.getElementById('bg-hex').textContent = '#0F172A';
+            } else {
+                document.getElementById('primary-hex').textContent = '#1E40AF';
+                document.getElementById('secondary-hex').textContent = '#059669';
+                document.getElementById('accent-hex').textContent = '#D97706';
+                document.getElementById('text-hex').textContent = '#0F172A';
+                document.getElementById('bg-hex').textContent = '#FFFFFF';
+            }
+        }
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateHexCodes(savedTheme);
+        });
+    </script>
+</body>
+</html>
