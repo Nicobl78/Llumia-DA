@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Llumia - Palette AI Insights (Dark Mode)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Light Mode - Default */
+            --text: #0F172A;
+            --background: #FFFFFF;
+            --surface: #F8FAFC;
+            --border: #E2E8F0;
+            --muted: #64748B;
+            
+            --primary: #6366F1;
+            --primary-hover: #4F46E5;
+            --secondary: #8B5CF6;
+            --secondary-hover: #7C3AED;
+            --accent: #06B6D4;
+            --accent-hover: #0891B2;
+            
+            /* Status Colors */
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --info: #3B82F6;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-primary: 0 4px 12px rgba(99, 102, 241, 0.3);
+            
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        /* Dark Mode - Adjusted for Indigo/Violet */
+        [data-theme="dark"] {
+            --text: #F1F5F9;
+            --background: #0F172A;
+            --surface: #1E293B;
+            --border: #334155;
+            --muted: #94A3B8;
+            
+            /* Indigo/Violet adjusted for dark - slightly lighter but not neon */
+            --primary: #818CF8;
+            --primary-hover: #A5B4FC;
+            --secondary: #A78BFA;
+            --secondary-hover: #C4B5FD;
+            --accent: #22D3EE;
+            --accent-hover: #67E8F9;
+            
+            /* Status Colors - Adjusted for dark */
+            --success: #34D399;
+            --warning: #FBBF24;
+            --danger: #F87171;
+            --info: #60A5FA;
+            
+            /* Shadows - Stronger for dark mode + color glow */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.6), 0 1px 2px -1px rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.7), 0 2px 4px -2px rgba(0, 0, 0, 0.6);
+            --shadow-primary: 0 4px 20px rgba(129, 140, 248, 0.4);
+        }
+        
+        body {
+            font-family: var(--font-family);
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--surface);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 32px;
+            background: var(--border);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .theme-toggle::before {
+            content: '☀️';
+            position: absolute;
+            left: 4px;
+            top: 4px;
+            width: 24px;
+            height: 24px;
+            background: var(--background);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        [data-theme="dark"] .theme-toggle::before {
+            content: '🌙';
+            transform: translateX(28px);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            box-shadow: var(--shadow-primary);
+        }
+        
+        /* Color Palette Display */
+        .palette-section {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .color-card {
+            text-align: center;
+        }
+        
+        .color-swatch {
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .color-swatch:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-primary);
+        }
+        
+        .color-name {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+            transition: color 0.3s ease;
+        }
+        
+        .color-hex {
+            font-family: monospace;
+            color: var(--muted);
+            font-size: 0.875rem;
+            transition: color 0.3s ease;
+        }
+        
+        /* Dashboard Preview */
+        .dashboard-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .metric-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        
+        .metric-label {
+            font-size: 0.875rem;
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-change {
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .metric-change.positive {
+            color: var(--success);
+        }
+        
+        .metric-change.negative {
+            color: var(--danger);
+        }
+        
+        /* Score Card - Enhanced gradient */
+        .score-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            box-shadow: var(--shadow-primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Subtle glow effect in dark mode */
+        [data-theme="dark"] .score-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+        
+        .score-label {
+            font-size: 1rem;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .score-value {
+            font-size: 4rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .score-grade {
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-family);
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-primary);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--muted);
+            color: var(--background);
+            transform: translateY(-2px);
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+        }
+        
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .badge-warning {
+            background: var(--warning);
+            color: var(--text);
+        }
+        
+        .badge-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .badge-info {
+            background: var(--accent);
+            color: white;
+        }
+        
+        /* Table */
+        .table-container {
+            background: var(--surface);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: var(--background);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text);
+            border-bottom: 2px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            transition: border-color 0.3s ease;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background: var(--background);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text);
+            transition: color 0.3s ease;
+        }
+        
+        .section-subtitle {
+            font-size: 0.875rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .theme-note {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: var(--shadow-primary);
+        }
+        
+        /* Accent highlights in dark mode */
+        [data-theme="dark"] .metric-card {
+            background: linear-gradient(135deg, var(--surface) 0%, rgba(99, 102, 241, 0.05) 100%);
+        }
+        
+        [data-theme="dark"] .palette-section {
+            background: linear-gradient(135deg, var(--surface) 0%, rgba(139, 92, 246, 0.05) 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">Llumia</div>
+            <div class="header-actions">
+                <div class="theme-toggle" onclick="toggleTheme()"></div>
+                <div class="user-info">
+                    <div style="color: var(--muted);">Antoine</div>
+                    <div class="user-avatar">A</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Theme Note -->
+        <div class="theme-note">
+            ☀️ Cliquez sur le toggle en haut à droite pour basculer en Dark Mode 🌙
+        </div>
+        
+        <!-- Palette de Couleurs -->
+        <div class="palette-section">
+            <h2 class="section-title">Palette "AI Insights" - Indigo/Violet/Cyan</h2>
+            <p class="section-subtitle">Moderne, distinctive, optimisée pour innovation IA</p>
+            
+            <div class="palette-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--text);"></div>
+                    <div class="color-name">Text</div>
+                    <div class="color-hex" id="text-hex">#0F172A</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--background); border: 2px solid var(--border);"></div>
+                    <div class="color-name">Background</div>
+                    <div class="color-hex" id="bg-hex">#FFFFFF</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--primary);"></div>
+                    <div class="color-name">Primary</div>
+                    <div class="color-hex" id="primary-hex">#6366F1</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--secondary);"></div>
+                    <div class="color-name">Secondary</div>
+                    <div class="color-hex" id="secondary-hex">#8B5CF6</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--accent);"></div>
+                    <div class="color-name">Accent</div>
+                    <div class="color-hex" id="accent-hex">#06B6D4</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Score Card -->
+        <div class="dashboard-preview">
+            <div class="score-card">
+                <div class="score-label">Score Llumia Global</div>
+                <div class="score-value">78</div>
+                <div class="score-grade">Grade B</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Share of Voice</div>
+                <div class="metric-value" style="color: var(--primary);">67%</div>
+                <div class="metric-change positive">↑ +12% vs mois dernier</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Primary Mention</div>
+                <div class="metric-value" style="color: var(--secondary);">34%</div>
+                <div class="metric-change positive">↑ +5% vs mois dernier</div>
+            </div>
+        </div>
+        
+        <!-- Buttons & Elements -->
+        <div class="palette-section">
+            <h2 class="section-title">Composants UI</h2>
+            <p class="section-subtitle">Boutons, badges et éléments interactifs avec effets lumineux</p>
+            
+            <div class="button-group">
+                <button class="btn btn-primary">Lancer un Audit</button>
+                <button class="btn btn-secondary">Voir les Détails</button>
+                <button class="btn btn-accent">Nouveau</button>
+            </div>
+            
+            <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <span class="badge badge-success">Grade A - Leader</span>
+                <span class="badge badge-info">Healthy</span>
+                <span class="badge badge-warning">Grade C - Unstable</span>
+                <span class="badge badge-danger">Grade F - High Risk</span>
+            </div>
+        </div>
+        
+        <!-- Table Example -->
+        <div class="palette-section">
+            <h2 class="section-title">Benchmark Concurrentiel</h2>
+            <p class="section-subtitle">Comparaison avec vos concurrents</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Marque</th>
+                            <th>Score Llumia</th>
+                            <th>Share of Voice</th>
+                            <th>Primary Mention</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong style="color: var(--primary);">Votre Marque</strong></td>
+                            <td><strong>78</strong></td>
+                            <td>67%</td>
+                            <td>34%</td>
+                            <td><span class="badge badge-success">B</span></td>
+                        </tr>
+                        <tr>
+                            <td>Concurrent A</td>
+                            <td>85</td>
+                            <td>72%</td>
+                            <td>45%</td>
+                            <td><span class="badge badge-success">A</span></td>
+                        </tr>
+                        <tr>
+                            <td>Concurrent B</td>
+                            <td>62</td>
+                            <td>45%</td>
+                            <td>18%</td>
+                            <td><span class="badge badge-warning">C</span></td>
+                        </tr>
+                        <tr>
+                            <td>Concurrent C</td>
+                            <td>41</td>
+                            <td>23%</td>
+                            <td>8%</td>
+                            <td><span class="badge badge-danger">D</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Status Colors -->
+        <div class="palette-section">
+            <h2 class="section-title">Couleurs de Statut & Data Viz</h2>
+            <p class="section-subtitle">Pour les grades, KPIs et états système (s'adaptent automatiquement au thème)</p>
+            
+            <div class="palette-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--success);"></div>
+                    <div class="color-name">Success (Grade A-B)</div>
+                    <div class="color-hex" id="success-hex">#10B981</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--warning);"></div>
+                    <div class="color-name">Warning (Grade C)</div>
+                    <div class="color-hex" id="warning-hex">#F59E0B</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--danger);"></div>
+                    <div class="color-name">Danger (Grade D-F)</div>
+                    <div class="color-hex" id="danger-hex">#EF4444</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--info);"></div>
+                    <div class="color-name">Info</div>
+                    <div class="color-hex" id="info-hex">#3B82F6</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Update hex codes
+            updateHexCodes(newTheme);
+        }
+        
+        function updateHexCodes(theme) {
+            if (theme === 'dark') {
+                document.getElementById('text-hex').textContent = '#F1F5F9';
+                document.getElementById('bg-hex').textContent = '#0F172A';
+                document.getElementById('primary-hex').textContent = '#818CF8';
+                document.getElementById('secondary-hex').textContent = '#A78BFA';
+                document.getElementById('accent-hex').textContent = '#22D3EE';
+                document.getElementById('success-hex').textContent = '#34D399';
+                document.getElementById('warning-hex').textContent = '#FBBF24';
+                document.getElementById('danger-hex').textContent = '#F87171';
+                document.getElementById('info-hex').textContent = '#60A5FA';
+            } else {
+                document.getElementById('text-hex').textContent = '#0F172A';
+                document.getElementById('bg-hex').textContent = '#FFFFFF';
+                document.getElementById('primary-hex').textContent = '#6366F1';
+                document.getElementById('secondary-hex').textContent = '#8B5CF6';
+                document.getElementById('accent-hex').textContent = '#06B6D4';
+                document.getElementById('success-hex').textContent = '#10B981';
+                document.getElementById('warning-hex').textContent = '#F59E0B';
+                document.getElementById('danger-hex').textContent = '#EF4444';
+                document.getElementById('info-hex').textContent = '#3B82F6';
+            }
+        }
+        
+        // Load saved theme
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateHexCodes(savedTheme);
+        });
+    </script>
+</body>
+</html>

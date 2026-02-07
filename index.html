@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Llumia - Choix de Palette de Couleurs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #FAFAF9;
+            color: #171717;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #171717;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+        }
+        
+        .subtitle {
+            font-size: 1.125rem;
+            color: #737373;
+            font-weight: 500;
+        }
+        
+        .palettes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .palette-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .palette-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .palette-preview {
+            height: 180px;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .color-strip {
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .palette-card:hover .color-strip {
+            flex: 1.2;
+        }
+        
+        .palette-content {
+            padding: 1.5rem;
+        }
+        
+        .palette-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #171717;
+            margin-bottom: 0.5rem;
+        }
+        
+        .palette-description {
+            font-size: 0.9375rem;
+            color: #737373;
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+        
+        .palette-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        .tag {
+            background: #F4F4F5;
+            color: #52525B;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .palette-link {
+            display: block;
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            background: #171717;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            transition: all 0.2s ease;
+        }
+        
+        .palette-link:hover {
+            background: #404040;
+            transform: translateY(-1px);
+        }
+        
+        /* Palette 1 - Blue/Emerald/Amber */
+        .palette-1 .color-strip:nth-child(1) { background: #3B82F6; }
+        .palette-1 .color-strip:nth-child(2) { background: #10B981; }
+        .palette-1 .color-strip:nth-child(3) { background: #F59E0B; }
+        .palette-1 .color-strip:nth-child(4) { background: #18181B; }
+        
+        /* Palette 2 - Indigo/Violet/Cyan */
+        .palette-2 .color-strip:nth-child(1) { background: #6366F1; }
+        .palette-2 .color-strip:nth-child(2) { background: #8B5CF6; }
+        .palette-2 .color-strip:nth-child(3) { background: #06B6D4; }
+        .palette-2 .color-strip:nth-child(4) { background: #0F172A; }
+        
+        /* Palette 3 - Signal & Trust */
+        .palette-3 .color-strip:nth-child(1) { background: #1E40AF; }
+        .palette-3 .color-strip:nth-child(2) { background: #059669; }
+        .palette-3 .color-strip:nth-child(3) { background: #D97706; }
+        .palette-3 .color-strip:nth-child(4) { background: #0F172A; }
+        
+        .instructions {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .instructions h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #171717;
+            margin-bottom: 1rem;
+        }
+        
+        .instructions p {
+            color: #737373;
+            margin-bottom: 0.75rem;
+        }
+        
+        .instructions ol {
+            color: #737373;
+            margin-left: 1.5rem;
+        }
+        
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .palettes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Llumia</div>
+            <div class="subtitle">Choix de Palette de Couleurs - 3 Propositions</div>
+        </div>
+        
+        <div class="palettes-grid">
+            <!-- Palette 1 -->
+            <div class="palette-card">
+                <div class="palette-preview palette-1">
+                    <div class="color-strip"></div>
+                    <div class="color-strip"></div>
+                    <div class="color-strip"></div>
+                    <div class="color-strip"></div>
+                </div>
+                <div class="palette-content">
+                    <h2 class="palette-title">Neutral Professional</h2>
+                    <p class="palette-description">
+                        Blue/Emerald/Amber - Palette versatile et professionnelle. Parfaite compatibilité light/dark mode.
+                    </p>
+                    <div class="palette-tags">
+                        <span class="tag">Versatile</span>
+                        <span class="tag">Safe</span>
+                        <span class="tag">Accessible</span>
+                    </div>
+                    <a href="llumia-dark-mode-palette.html" class="palette-link">Voir la démo →</a>
+                </div>
+            </div>
+            
+            <!-- Palette 2 -->
+            <div class="palette-card">
+                <div class="palette-preview palette-2">
+                    <div class="color-strip"></div>
+                    <div class="color-strip"></div>
+                    <div class="color-strip"></div>
+                    <div class="color-strip"></div>
+                </div>
+                <div class="palette-content">
+                    <h2 class="palette-title">AI Insights</h2>
+                    <p class="palette-description">
+                        Indigo/Violet/Cyan - Moderne et distinctive. Évoque l'innovation IA et la technologie avancée.
+                    </p>
+                    <div class="palette-tags">
+                        <span class="tag">Distinctive</span>
+                        <span class="tag">Innovation</span>
+                        <span class="tag">Premium</span>
+                    </div>
+                    <a href="llumia-indigo-dark-mode.html" class="palette-link">Voir la démo →</a>
+                </div>
+            </div>
+            
+            <!-- Palette 3 -->
+            <div class="palette-card">
+                <div class="palette-preview palette-3">
+                    <div class="color-strip"></div>
+                    <div class="color-strip"></div>
+                    <div class="color-strip"></div>
+                    <div class="color-strip"></div>
+                </div>
+                <div class="palette-content">
+                    <h2 class="palette-title">Signal & Trust</h2>
+                    <p class="palette-description">
+                        Blue/Green/Amber - Conçue pour dashboard blanc ET slides dark. Professionnelle et polyvalente.
+                    </p>
+                    <div class="palette-tags">
+                        <span class="tag">Polyvalent</span>
+                        <span class="tag">Dashboard</span>
+                        <span class="tag">Analytics</span>
+                    </div>
+                    <a href="llumia-signal-trust.html" class="palette-link">Voir la démo →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>📋 Instructions pour voter</h3>
+            <p>Cliquez sur chaque palette pour voir la démo interactive avec toggle light/dark mode.</p>
+            <ol>
+                <li>Testez les 3 palettes en mode light ET dark</li>
+                <li>Notez celle(s) que vous préférez</li>
+                <li>Partagez vos retours dans le groupe</li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

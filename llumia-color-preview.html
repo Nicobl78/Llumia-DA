@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Llumia - Palette de Couleurs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Color Palette */
+            --text: #0F172A;
+            --background: #FFFFFF;
+            --primary: #6366F1;
+            --secondary: #8B5CF6;
+            --accent: #06B6D4;
+            
+            /* Extended Palette */
+            --slate-50: #F8FAFC;
+            --slate-200: #E2E8F0;
+            --slate-500: #64748B;
+            --slate-700: #334155;
+            --slate-900: #0F172A;
+            
+            /* Status Colors */
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --info: #3B82F6;
+            
+            /* Typography */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            font-family: var(--font-family);
+            background: var(--slate-50);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--background);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--slate-200);
+            margin-bottom: 2rem;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        /* Color Palette Display */
+        .palette-section {
+            background: var(--background);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .color-card {
+            text-align: center;
+        }
+        
+        .color-swatch {
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .color-name {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+        
+        .color-hex {
+            font-family: monospace;
+            color: var(--slate-500);
+            font-size: 0.875rem;
+        }
+        
+        /* Dashboard Preview */
+        .dashboard-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .metric-card {
+            background: var(--background);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .metric-label {
+            font-size: 0.875rem;
+            color: var(--slate-500);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-change {
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .metric-change.positive {
+            color: var(--success);
+        }
+        
+        .metric-change.negative {
+            color: var(--danger);
+        }
+        
+        /* Score Card */
+        .score-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        
+        .score-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+        
+        .score-value {
+            font-size: 4rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 0.5rem;
+        }
+        
+        .score-grade {
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: inline-block;
+        }
+        
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-family);
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: var(--slate-200);
+            color: var(--text);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--slate-500);
+            color: white;
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .badge-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .badge-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .badge-info {
+            background: var(--accent);
+            color: white;
+        }
+        
+        /* Table */
+        .table-container {
+            background: var(--background);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: var(--slate-50);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--slate-700);
+            border-bottom: 2px solid var(--slate-200);
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--slate-200);
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        
+        .section-subtitle {
+            font-size: 0.875rem;
+            color: var(--slate-500);
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">Llumia</div>
+            <div class="user-info">
+                <div style="color: var(--slate-500);">Antoine</div>
+                <div class="user-avatar">A</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Palette de Couleurs -->
+        <div class="palette-section">
+            <h2 class="section-title">Palette de Couleurs Llumia</h2>
+            <p class="section-subtitle">Palette "AI Insights" - Moderne, professionnelle, distinctive</p>
+            
+            <div class="palette-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #0F172A;"></div>
+                    <div class="color-name">Text</div>
+                    <div class="color-hex">#0F172A</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #FFFFFF; border: 1px solid #E2E8F0;"></div>
+                    <div class="color-name">Background</div>
+                    <div class="color-hex">#FFFFFF</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #6366F1;"></div>
+                    <div class="color-name">Primary</div>
+                    <div class="color-hex">#6366F1</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #8B5CF6;"></div>
+                    <div class="color-name">Secondary</div>
+                    <div class="color-hex">#8B5CF6</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #06B6D4;"></div>
+                    <div class="color-name">Accent</div>
+                    <div class="color-hex">#06B6D4</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Score Card -->
+        <div class="dashboard-preview">
+            <div class="score-card">
+                <div class="score-label">Score Llumia Global</div>
+                <div class="score-value">78</div>
+                <div class="score-grade">Grade B</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Share of Voice</div>
+                <div class="metric-value" style="color: var(--primary);">67%</div>
+                <div class="metric-change positive">↑ +12% vs mois dernier</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Primary Mention</div>
+                <div class="metric-value" style="color: var(--secondary);">34%</div>
+                <div class="metric-change positive">↑ +5% vs mois dernier</div>
+            </div>
+        </div>
+        
+        <!-- Buttons & Elements -->
+        <div class="palette-section">
+            <h2 class="section-title">Composants UI</h2>
+            <p class="section-subtitle">Boutons, badges et éléments interactifs</p>
+            
+            <div class="button-group">
+                <button class="btn btn-primary">Lancer un Audit</button>
+                <button class="btn btn-secondary">Voir les Détails</button>
+                <button class="btn btn-accent">Nouveau</button>
+            </div>
+            
+            <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <span class="badge badge-success">Grade A - Leader</span>
+                <span class="badge badge-info">Healthy</span>
+                <span class="badge badge-warning">Grade C - Unstable</span>
+                <span class="badge badge-danger">Grade F - High Risk</span>
+            </div>
+        </div>
+        
+        <!-- Table Example -->
+        <div class="palette-section">
+            <h2 class="section-title">Benchmark Concurrentiel</h2>
+            <p class="section-subtitle">Comparaison avec vos concurrents</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Marque</th>
+                            <th>Score Llumia</th>
+                            <th>Share of Voice</th>
+                            <th>Primary Mention</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong style="color: var(--primary);">Votre Marque</strong></td>
+                            <td><strong>78</strong></td>
+                            <td>67%</td>
+                            <td>34%</td>
+                            <td><span class="badge badge-success">B</span></td>
+                        </tr>
+                        <tr>
+                            <td>Concurrent A</td>
+                            <td>85</td>
+                            <td>72%</td>
+                            <td>45%</td>
+                            <td><span class="badge badge-success">A</span></td>
+                        </tr>
+                        <tr>
+                            <td>Concurrent B</td>
+                            <td>62</td>
+                            <td>45%</td>
+                            <td>18%</td>
+                            <td><span class="badge badge-warning">C</span></td>
+                        </tr>
+                        <tr>
+                            <td>Concurrent C</td>
+                            <td>41</td>
+                            <td>23%</td>
+                            <td>8%</td>
+                            <td><span class="badge badge-danger">D</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Status Colors -->
+        <div class="palette-section">
+            <h2 class="section-title">Couleurs de Statut & Data Viz</h2>
+            <p class="section-subtitle">Pour les grades, KPIs et états système</p>
+            
+            <div class="palette-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #10B981;"></div>
+                    <div class="color-name">Success (Grade A-B)</div>
+                    <div class="color-hex">#10B981</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #F59E0B;"></div>
+                    <div class="color-name">Warning (Grade C)</div>
+                    <div class="color-hex">#F59E0B</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #EF4444;"></div>
+                    <div class="color-name">Danger (Grade D-F)</div>
+                    <div class="color-hex">#EF4444</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #3B82F6;"></div>
+                    <div class="color-name">Info</div>
+                    <div class="color-hex">#3B82F6</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
